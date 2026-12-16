@@ -169,4 +169,9 @@ function enhanceRoom222(){
  $('voice222').onclick=()=>{try{const mic=$('orsi11').querySelector('iframe').contentDocument.getElementById('mic');if(!mic)throw Error();mic.click()}catch{$('roomStatus222').textContent='Apri il microfono nel riquadro di Orsì.'}};
 }
 
+const render23base=render;
+render=function(){
+ if(current==='Esplora casa'&&user){generation++;clearInterval(timer);stop();if(map){map.remove();map=null}document.body.classList.remove('isHome101');v.innerHTML=`<h2>La nostra casa ♡</h2><p class="houseIntro23">Tocca una stanza per entrare nel nostro piccolo mondo.</p><div class="house23"><img src="casa23.webp" alt="Casa illustrata con sei stanze"><button style="--x:25%;--y:32%" data-room23="Io e te, oggi">La nostra stanza ♡</button><button style="--x:75%;--y:32%" data-room23="La stanza di Orsì">Orsì ♡</button><button style="--x:24%;--y:54%" data-room23="Menù settimanale">La cucina ♡</button><button style="--x:76%;--y:54%" data-room23="Diario di Francesco">Francesco ♡</button><button style="--x:24%;--y:76%" data-room23="Bilancio">I nostri sogni ♡</button><button style="--x:76%;--y:76%" data-room23="La famiglia">Il salotto ♡</button></div><div class="houseLinks23"><button data-room23="La nostra malattia">🌷 Il rifugio di Linda</button><button data-room23="Home">⌂ Vista classica</button></div>`;v.querySelectorAll('[data-room23]').forEach(b=>b.onclick=()=>show(b.dataset.room23));return;}
+ const result=render23base();if(current==='Home'&&user&&!$('explore23')){const b=document.createElement('button');b.id='explore23';b.className='explore23';b.innerHTML='<span>Esplora la nostra casa ♡<small>Un piccolo mondo tutto nostro</small></span><strong aria-hidden="true">›</strong>';b.onclick=()=>show('Esplora casa');const anchor=$('orsiRoom22')||$('orsi11');if(anchor)anchor.after(b);const ver=v.querySelector('.version101');if(ver)ver.textContent='Noi³ · 23.0';}return result;
+};
 })();
