@@ -172,6 +172,24 @@ function enhanceRoom222(){
 const render23base=render;
 render=function(){
  if(current==='Esplora casa'&&user){generation++;clearInterval(timer);stop();if(map){map.remove();map=null}document.body.classList.remove('isHome101');v.innerHTML=`<h2>La nostra casa ♡</h2><p class="houseIntro23">Tocca una stanza per entrare nel nostro piccolo mondo.</p><div class="house23"><img src="casa23.webp" alt="Casa illustrata con sei stanze"><button style="--x:25%;--y:32%" data-room23="Io e te, oggi">La nostra stanza ♡</button><button style="--x:75%;--y:32%" data-room23="La stanza di Orsì">Orsì ♡</button><button style="--x:24%;--y:54%" data-room23="Menù settimanale">La cucina ♡</button><button style="--x:76%;--y:54%" data-room23="Diario di Francesco">Francesco ♡</button><button style="--x:24%;--y:76%" data-room23="Bilancio">I nostri sogni ♡</button><button style="--x:76%;--y:76%" data-room23="La famiglia">Il salotto ♡</button></div><div class="houseLinks23"><button data-room23="La nostra malattia">🌷 Il rifugio di Linda</button><button data-room23="Home">⌂ Vista classica</button></div>`;v.querySelectorAll('[data-room23]').forEach(b=>b.onclick=()=>show(b.dataset.room23));return;}
- const result=render23base();if(current==='Home'&&user&&!$('explore23')){const b=document.createElement('button');b.id='explore23';b.className='explore23';b.innerHTML='<span>Esplora la nostra casa ♡<small>Un piccolo mondo tutto nostro</small></span><strong aria-hidden="true">›</strong>';b.onclick=()=>show('Esplora casa');const anchor=$('orsiRoom22')||$('orsi11');if(anchor)anchor.after(b);const ver=v.querySelector('.version101');if(ver)ver.textContent='Noi³ · 23.0';}return result;
+ const result=render23base();if(current==='Home'&&user&&!$('explore23')){const b=document.createElement('button');b.id='explore23';b.className='explore23';b.innerHTML='<span>Esplora la nostra casa ♡<small>Un piccolo mondo tutto nostro</small></span><strong aria-hidden="true">›</strong>';b.onclick=()=>show('Esplora casa');const anchor=$('orsiRoom22')||$('orsi11');if(anchor)anchor.after(b);const ver=v.querySelector('.version101');if(ver)ver.textContent='Noi³ · 23.1';}return result;
+};
+const render231base=render;
+render=function(){
+ document.body.classList.toggle('houseMode231',current==='Esplora casa'&&!!user);
+ const result=render231base();
+ if(!user)return result;
+ if(current==='Esplora casa'){
+ v.innerHTML=`<div class="houseHead231"><button data-go231="Home" aria-label="Indietro">‹</button><div>Noi³ ♥<small>La nostra casa ♡</small></div></div><div class="scene231"><img src="house231.webp" alt="Casa di Noi³ con sei stanze"><i class="glow231" aria-hidden="true"></i>${[['Io e te, oggi','La nostra stanza',0,17],['Diario di Francesco','La cameretta di Francesco',50,17],['Menù settimanale','La cucina',0,38],['La famiglia','Il salotto',50,38],['La nostra malattia','Il rifugio di Linda',0,58],['La stanza di Orsì','La stanza di Orsì',50,58]].map(([dest,label,x,y])=>`<button class="hot231" style="left:${x}%;top:${y}%" data-go231="${dest}" aria-label="${label}"></button>`).join('')}</div><div class="switch231"><button data-go231="Home">▦ Vista classica</button><button data-go231="Bilancio">♡ Bilancio</button></div>`;
+ v.querySelectorAll('[data-go231]').forEach(b=>b.onclick=()=>show(b.dataset.go231));return result;
+ }
+ if(current==='Home'){
+ const hero=v.querySelector('.family101');if(hero)hero.src='hero231.webp';
+ const grid=v.querySelector('.tiles101');if(grid){const items=[['Io e te, oggi','Io e te, oggi'],['La nostra malattia','La nostra malattia'],['La nostra cucina','Menù settimanale'],['Spesa & Dispensa','La casa'],['La cassaforte dei sogni','Bilancio'],['I nostri ricordi','Ricordi'],['Agenda familiare','Calendario'],['La stanza di Orsì','La stanza di Orsì'],['Altro','Altro']];grid.innerHTML=items.map(([label,dest],i)=>`<button class="tile101" data-home101="${dest}"><img src="icon231-${i}.webp" alt=""><span>${label}</span></button>`).join('');grid.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.home101));}
+ const health=$('healthHome221');if(health)health.hidden=true;
+ const explore=$('explore23');if(explore){explore.innerHTML='<img src="explore231.webp" alt="Esplora la nostra casa">';grid.after(explore);}
+ const room=$('orsiRoom22');if(room)room.hidden=true;
+ }
+ return result;
 };
 })();
