@@ -252,4 +252,17 @@ function go410(d){
  if(!special[d])return show(d);const [page,selector]=special[d];show(page);let n=0;const seek=()=>{if(current!==page)return;const t=v.querySelector(selector);if(!t){if(n++<40)setTimeout(seek,100);return}for(let a=t;a&&a!==v;a=a.parentElement)if(a.tagName==='DETAILS')a.open=true;t.scrollIntoView({block:'center',behavior:'smooth'});if(d==='@gift'||d==='@voice')t.click()};seek();
 }
 render=function(){document.getElementById('room410')?.remove();document.body.classList.remove('room410active');const key=current.startsWith('Stanza ')?current.slice(7).toLowerCase():'';const r=rooms410[key];if(!r||!user)return old410();document.getElementById('house396')?.remove();document.body.classList.remove('house396active','houseMode231','isHome101');document.body.classList.add('room410active');generation++;clearInterval(timer);stop();if(map){map.remove();map=null}v.innerHTML='';const root=document.createElement('section');root.id='room410';const scene=document.createElement('div');scene.className='scene410';root.append(scene);const im=document.createElement('img');im.src='room410-'+key+'.webp';im.alt=rooms400[current][0];scene.append(im);const visible=key==='cucina'||key==='giardino';function hit(label,d,x,y,w,h,paint){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',label);b.textContent=label;b.className=paint?'paint410':'hit410';Object.assign(b.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});b.onclick=()=>go410(d);scene.append(b)};for(const [label,d,x,y,w,h] of r[0])hit(label,d,x,y,w,h,visible);hit('‹ Casa','Esplora casa',...r[1],key==='giardino');for(const [x,y] of [[15,18],[80,15],[12,76],[85,82]]){const s=document.createElement('i');s.className='spark410';s.style.left=x+'%';s.style.top=y+'%';scene.append(s)}document.body.append(root)};
+
+// 41.1: preserve existing forms and remote data; decorate only couple features.
+const couple411={'Io e te, oggi':'mood','Da cuore a cuore':'gift','Lettere d’amore':'letters','Coupon romantici':'coupon','Apri quando…':'open'};
+let origin411=null;
+const go411base=go410;
+go410=function(d){if(current.startsWith('Stanza '))origin411=current;return go411base(d)};
+const render411base=render;
+render=function(){const result=render411base();const art=couple411[current]||(current==='Chat'&&chatMode==='couple'?'chat':null);const active=!!user&&!!art;document.body.classList.toggle('love411active',active);document.getElementById('back411')?.remove();if(!user)return result;
+if(current.startsWith('Stanza ')){origin411=current;const root=document.querySelector('#room410 .scene410');if(root){const b=document.createElement('button');b.className='return411room';b.textContent='‹ Torna alla casa';b.onclick=()=>show('Esplora casa');root.append(b)}return result;}
+if(current==='Home'||current==='Esplora casa')origin411=null;
+if(active){const head=document.createElement('div');head.className='hero411';const h=document.createElement('h2');h.textContent=current==='Chat'?'Chat di coppia':current;const img=document.createElement('img');img.src='love411-'+art+'.webp';img.alt='';head.append(h,img);v.prepend(head);}
+if(active||(origin411&&current!=='Home'&&current!=='Esplora casa')){const nav=document.createElement('div');nav.id='back411';for(const [label,d] of [['‹ Torna alla stanza',origin411||'Stanza Coppia'],['⌂ Torna alla casa','Esplora casa']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>show(d);nav.append(b)}v.prepend(nav);}
+return result;};
 })();
