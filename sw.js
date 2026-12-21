@@ -1,20 +1,24 @@
-const C='noi3-v470',F=["./manifest.webmanifest?v=465", "./orsi-192.png", "./orsi-512.png", "./orsi3d.js?v=167", "./chalet470.html?v=470", "./orsi-maggiordomo.html?v=301&room=1", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
+const C='noi3-v471',F=["./manifest.webmanifest?v=465", "./orsi-192.png", "./orsi-512.png", "./orsi3d.js?v=167", "./chalet471.html?v=471", "./orsi-maggiordomo.html?v=301&room=1", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
 const shell=new URL('index.html',self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(C);
- const response=await fetch(shell+'?v=470',{cache:'reload'});
- if(!response.ok||!(await response.clone().text()).includes('content="47.0"'))throw Error('Pagina 47.0 non disponibile');
+ const response=await fetch(shell+'?v=471',{cache:'reload'});
+ if(!response.ok||!(await response.clone().text()).includes('content="47.1"'))throw Error('Pagina 47.1 non disponibile');
+ const chalet=new URL('chalet471.html?v=471',self.registration.scope).href;
+ const pack=await fetch(chalet,{cache:'reload'});
+ if(!pack.ok||!(await pack.clone().text()).includes('id="photo4k"'))throw Error('Chalet non disponibile');
+ await c.put(chalet,pack);
  await c.put(shell,response);
- await Promise.allSettled(F.map(f=>c.add(f)));
+ await Promise.allSettled(F.filter(f=>!f.includes('chalet471')).map(f=>c.add(f)));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const keys=await caches.keys();
- await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<470).map(k=>caches.delete(k)));
+ await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<471).map(k=>caches.delete(k)));
  await self.clients.claim();
 })()));
 self.addEventListener('message',e=>{
- if(e.data==='noi3-release'&&e.ports[0])e.ports[0].postMessage('47.0')
+ if(e.data==='noi3-release'&&e.ports[0])e.ports[0].postMessage('47.1')
 });
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);
@@ -29,13 +33,13 @@ self.addEventListener('fetch',e=>{
       if(cached)return cached;
     }catch{}
     try{
-     const fresh=await fetch(shell+'?v=470',{cache:'reload'});
-     if(fresh.ok&&/name="application-version" content="47\.0"/.test(await fresh.clone().text()))return fresh;
+     const fresh=await fetch(shell+'?v=471',{cache:'reload'});
+     if(fresh.ok&&/name="application-version" content="47\.1"/.test(await fresh.clone().text()))return fresh;
     }catch{}
-    return new Response('Noi³ 47.0 non disponibile. Controlla la rete e riapri la pagina.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})
+    return new Response('Noi³ 47.1 non disponibile. Controlla la rete e riapri la pagina.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})
    })());return;
  }
- if(u.pathname.endsWith('/chalet470.html')&&u.search==='?v=470'){
+ if(u.pathname.endsWith('/chalet471.html')&&u.search==='?v=471'){
    e.respondWith((async()=>{const c=await caches.open(C);return (await c.match(r))||fetch(r)})());return
  }
  const fresh=r.mode==='navigate'||/\.(html|js|css)$/.test(u.pathname);
