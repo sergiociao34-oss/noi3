@@ -1,24 +1,42 @@
-const C='noi3-v466',F=["./manifest.webmanifest?v=465", "./orsi-192.png", "./orsi-512.png", "./orsi3d.js?v=167", "./orsi-maggiordomo.html?v=301", "./orsi-maggiordomo.html?v=301&room=1", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
+const C='noi3-v467',F=["./manifest.webmanifest?v=465", "./orsi-192.png", "./orsi-512.png", "./orsi3d.js?v=167", "./orsi-maggiordomo.html?v=467&room=1", "./orsi-maggiordomo.html?v=301&room=1", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
 const shell=new URL('index.html',self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(C);
- const response=await fetch(shell,{cache:'no-cache'});
- if(!response.ok||!(await response.clone().text()).includes('content="46.6"'))throw Error('Pagina 46.6 non disponibile');
+ const response=await fetch(shell+'?v=467',{cache:'reload'});
+ if(!response.ok||!(await response.clone().text()).includes('content="46.7"'))throw Error('Pagina 46.7 non disponibile');
  await c.put(shell,response);
  await Promise.allSettled(F.map(f=>c.add(f)));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const keys=await caches.keys();
- await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<466).map(k=>caches.delete(k)));
+ await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<467).map(k=>caches.delete(k)));
  await self.clients.claim();
 })()));
+self.addEventListener('message',e=>{
+ if(e.data==='noi3-release'&&e.ports[0])e.ports[0].postMessage('46.7')
+});
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);
  if(r.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;
- const main=r.mode==='navigate'&&[shell,self.registration.scope].includes(u.origin+u.pathname);
+ const main=[shell,self.registration.scope].includes(u.origin+u.pathname);
+ if(main){
+   // A previous GitHub Pages response must never replace a verified installation.
+   // Browser update checks install the new worker when a release is published.
+   e.respondWith((async()=>{
+    try{
+      const cached=await (await caches.open(C)).match(shell);
+      if(cached)return cached;
+    }catch{}
+    try{
+     const fresh=await fetch(shell+'?v=467',{cache:'reload'});
+     if(fresh.ok&&/name="application-version" content="46\.7"/.test(await fresh.clone().text()))return fresh;
+    }catch{}
+    return new Response('Noi³ 46.7 non disponibile. Controlla la rete e riapri la pagina.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})
+   })());return;
+ }
  const fresh=r.mode==='navigate'||/\.(html|js|css)$/.test(u.pathname);
- const key=main?shell:r;
+ const key=r;
  const cache=caches.open(C).catch(()=>null);
  let write;
  const network=fetch(r,fresh?{cache:'no-cache'}:{}).then(res=>{
@@ -31,12 +49,6 @@ self.addEventListener('fetch',e=>{
  e.waitUntil(network.then(()=>write,()=>{}));
  e.respondWith((async()=>{
    try{
-     if(main){
-       const early=await Promise.race([network,new Promise(ok=>setTimeout(()=>ok(null),4000))]);
-       if(early?.ok)return early;
-       const local=await (await cache)?.match(key);
-       if(local)return local;
-     }
      return await network;
    }catch{
      return await (await cache)?.match(key)||new Response('Connessione assente. Riprova quando torni online.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}});
