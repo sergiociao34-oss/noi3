@@ -1,16 +1,16 @@
-const C='noi3-v465',F=["./manifest.webmanifest?v=465", "./orsi-192.png", "./orsi-512.png", "./orsi3d.js?v=167", "./orsi-maggiordomo.html?v=301", "./orsi-maggiordomo.html?v=301&room=1", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
+const C='noi3-v466',F=["./manifest.webmanifest?v=465", "./orsi-192.png", "./orsi-512.png", "./orsi3d.js?v=167", "./orsi-maggiordomo.html?v=301", "./orsi-maggiordomo.html?v=301&room=1", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
 const shell=new URL('index.html',self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(C);
  const response=await fetch(shell,{cache:'no-cache'});
- if(!response.ok||!(await response.clone().text()).includes('content="46.5"'))throw Error('Pagina 46.5 non disponibile');
+ if(!response.ok||!(await response.clone().text()).includes('content="46.6"'))throw Error('Pagina 46.6 non disponibile');
  await c.put(shell,response);
  await Promise.allSettled(F.map(f=>c.add(f)));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const keys=await caches.keys();
- await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<465).map(k=>caches.delete(k)));
+ await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<466).map(k=>caches.delete(k)));
  await self.clients.claim();
 })()));
 self.addEventListener('fetch',e=>{
