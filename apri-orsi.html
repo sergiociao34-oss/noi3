@@ -8,12 +8,17 @@
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;font:16px/1.5 system-ui;background:radial-gradient(ellipse at top,#714025,#21130c 80%);color:#fff3dd;text-align:center;padding:24px}
 main{width:min(390px,100%)}h1{font:32px Georgia,serif;margin:20px auto 0}img{border:2px solid #e8b26b;border-radius:33%;box-shadow:0 6px 26px #15070580}button{background:#09695e;color:white;font:600 16px system-ui;border-radius:24px;border:1px solid #f5ca8d;padding:14px 25px}small{display:block;color:#ffdfaf;margin:16px}
 </style>
-<main><img src="orsi-192.png" alt="Orsì" width="118" height="118"><h1>La stanza di Orsì</h1><p role="status" id="status">Sto preparando il tuo chalet 4K…</p><button id="retry" hidden>Riprova</button><small>Noi³ · 47.4</small></main>
+<main><img src="orsi-192.png" alt="Orsì" width="118" height="118"><h1>La stanza di Orsì</h1><p role="status" id="status">Sto preparando il tuo chalet 4K…</p><button id="retry" hidden>Riprova</button><small>Noi³ · 47.5</small></main>
 <script>
 (async()=>{
  const p=document.getElementById('status'),b=document.getElementById('retry');
  b.onclick=()=>location.reload();
- const open=()=>location.replace('./index.html?stanza=orsi&vista=3d&v=474');
+ const push=new URLSearchParams(location.search).get('notifiche')==='1';
+ if(push){
+   document.title='Notifiche · Noi³';document.querySelector('h1').textContent='Notifiche di Noi³';
+   p.textContent='Verifico la versione per questo telefono…';
+ }
+ const open=()=>location.replace(push?'./index.html?notifiche=1&v=475':'./index.html?stanza=orsi&vista=3d&v=475');
  if(!('serviceWorker' in navigator)){open();return}
  const sleep=n=>new Promise(r=>setTimeout(r,n));
  const release=worker=>new Promise(resolve=>{
@@ -25,16 +30,16 @@ main{width:min(390px,100%)}h1{font:32px Georgia,serif;margin:20px auto 0}img{bor
  });
  const sw=navigator.serviceWorker;
  try{
-  if(await release(sw.controller)==='47.4')return open();
-  const reg=await sw.register('./sw.js?v=474',{scope:'./',updateViaCache:'none'});
+  if(await release(sw.controller)==='47.5')return open();
+  const reg=await sw.register('./sw.js?v=475',{scope:'./',updateViaCache:'none'});
   const start=Date.now();
   while(Date.now()-start<55000){
-   if(await release(sw.controller)==='47.4')return open();
-   if(Date.now()-start>5500)p.textContent='Sto scaricando la stanza. Tieni aperta questa pagina ancora un momento.';
+   if(await release(sw.controller)==='47.5')return open();
+   if(Date.now()-start>5500)p.textContent='Sto aggiornando Noi³. Tieni aperta questa pagina ancora un momento.';
    await sleep(350)
   }
  }catch{}
- p.textContent='Non riesco a verificare la versione 47.4. Controlla la rete e riprova dopo la pubblicazione su GitHub.';
+ p.textContent='Non riesco a verificare la versione 47.5. Controlla la rete e riprova dopo la pubblicazione su GitHub.';
  b.hidden=false
 })();
 </script></html>
