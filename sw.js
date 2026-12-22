@@ -1,9 +1,9 @@
-const C='noi3-v477',F=["./orsi-chat477.webp","./manifest.webmanifest?v=476", "./orsi476-192.png", "./orsi476-512.png", "./orsi476-maskable.png", "./orsi3d.js?v=167", "./chalet474.html?v=474", "./orsi-maggiordomo.html?v=301&room=1", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
+const C='noi3-v478',F=["./famiglia478.html","./orsi-chat477.webp","./manifest.webmanifest?v=476", "./orsi476-192.png", "./orsi476-512.png", "./orsi476-maskable.png", "./orsi3d.js?v=167", "./chalet474.html?v=474", "./orsi-maggiordomo.html?v=301&room=1", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
 const shell=new URL('index.html',self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(C);
- const response=await fetch(shell+'?v=477',{cache:'reload'});
- if(!response.ok||!(await response.clone().text()).includes('content="47.7"'))throw Error('Pagina 47.7 non disponibile');
+ const response=await fetch(shell+'?v=478',{cache:'reload'});
+ if(!response.ok||!(await response.clone().text()).includes('content="47.8"'))throw Error('Pagina 47.8 non disponibile');
  const chalet=new URL('chalet474.html?v=474',self.registration.scope).href;
  const pack=await fetch(chalet,{cache:'reload'});
  if(!pack.ok||!(await pack.clone().text()).includes('const overlay=new Promise'))throw Error('Chalet non disponibile');
@@ -14,11 +14,11 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const keys=await caches.keys();
- await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<477).map(k=>caches.delete(k)));
+ await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<478).map(k=>caches.delete(k)));
  await self.clients.claim();
 })()));
 self.addEventListener('message',e=>{
- if(e.data==='noi3-release'&&e.ports[0])e.ports[0].postMessage('47.7')
+ if(e.data==='noi3-release'&&e.ports[0])e.ports[0].postMessage('47.8')
 });
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);
@@ -33,10 +33,10 @@ self.addEventListener('fetch',e=>{
       if(cached)return cached;
     }catch{}
     try{
-     const fresh=await fetch(shell+'?v=477',{cache:'reload'});
-     if(fresh.ok&&/name="application-version" content="47\.7"/.test(await fresh.clone().text()))return fresh;
+     const fresh=await fetch(shell+'?v=478',{cache:'reload'});
+     if(fresh.ok&&/name="application-version" content="47\.8"/.test(await fresh.clone().text()))return fresh;
     }catch{}
-    return new Response('Noi³ 47.7 non disponibile. Controlla la rete e riapri la pagina.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})
+    return new Response('Noi³ 47.8 non disponibile. Controlla la rete e riapri la pagina.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})
    })());return;
  }
  if(u.pathname.endsWith('/chalet474.html')&&u.search==='?v=474'){
@@ -65,7 +65,7 @@ self.addEventListener('fetch',e=>{
 
 const routes476=["Chat","Coppia","Spesa","Calendario","Casa","Ricordi","Dispensa","Menù settimanale","Finanze","Risparmi","Bollette","Diario di Francesco","Le perle di Francesco","Salute","Vacanze","Oggi ti amo perché…","Rassicurazioni","Lettere d’amore","Apri quando…","Coupon romantici","Piccole promesse","Desideri e regali","La nostra musica","Capsula del tempo","Il futuro che sogniamo","Da cuore a cuore","Io e te, oggi"];
 function route476(kind,name){
- if(kind==='test')return '';
+ if(kind==='access')return 'Inviti';if(kind==='test')return '';
  if(kind==='couple')return 'Coppia';
  if(kind==='family')return 'Chat';
  if(kind==='shopping')return 'Spesa';
@@ -77,7 +77,7 @@ self.addEventListener('push',event=>{
  let p={};
  try{p=event.data?.json()||{}}catch{}
  const data=p.data||{},note=p.notification||{};
- const kind=['test','couple','family','memory','shopping','calendar','shared'].includes(data.kind)?data.kind:'family';
+ const kind=['access','test','couple','family','memory','shopping','calendar','shared'].includes(data.kind)?data.kind:'family';
  const section=route476(kind,data.section);
  const fallback={test:'Notifica di prova ricevuta su questo telefono ♥',family:'Hai un nuovo messaggio in famiglia.',couple:'Hai un nuovo messaggio privato.',shopping:'La lista della spesa è stata aggiornata.',calendar:'Il calendario di famiglia è stato aggiornato.',memory:'C’è una novità nei ricordi.',shared:'Una nuova attività nella vostra casa.'};
  const title=typeof data.title==='string'&&data.title?data.title.slice(0,70):'Noi³ ♥';
@@ -103,7 +103,7 @@ self.addEventListener('notificationclick',event=>{
     try{await w.focus();w.postMessage({type:'noi3-push-open',kind,section});return}catch{}
   }
   const link=new URL(scope);
-  if(section)link.hash='avviso='+encodeURIComponent(section);
+  if(kind==='access')link.searchParams.set('inviti','1');else if(section)link.hash='avviso='+encodeURIComponent(section);
   else if(kind==='test')link.searchParams.set('notifiche','1');
   return self.clients.openWindow(link.href)
  })())
