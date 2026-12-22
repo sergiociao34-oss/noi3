@@ -1,1 +1,27 @@
-{"name": "Noi³", "short_name": "Noi³", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#fff5ec", "theme_color": "#fff5ec", "icons": [{"src": "orsi-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "orsi-512.png", "sizes": "512x512", "type": "image/png"}]}
+{
+  "name": "Noi³",
+  "short_name": "Noi³",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff5ec",
+  "theme_color": "#fff5ec",
+  "icons": [
+    {
+      "src": "orsi476-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "orsi476-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "orsi476-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
