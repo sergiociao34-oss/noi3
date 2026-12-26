@@ -1,0 +1,24 @@
+Noi³ 1.2 per Android • aggiornamento web 47.9
+
+Fai i passaggi 1 e 2 una volta sola. Ripeti il passaggio 3 su ogni telefono.
+Il server di Noi³ è già aggiornato. Non disinstallare nulla e non cancellare i dati di Chrome.
+
+1. Sito
+Apri https://github.com/sergiociao34-oss/noi3/upload/main
+Carica solo index.html e sw.js che trovi dentro la cartella GitHub. Devono sostituire i due file nella radice di noi3. Lascia fuori la cartella, lo ZIP, l’APK, la configurazione Firebase e le chiavi. Premi Commit changes, poi conferma. Attendi la pubblicazione.
+Il repository sergiociao34-oss.github.io con il file di verifica Android resta invariato.
+
+2. Firebase
+Apri https://console.firebase.google.com/project/noi3-6b3b3/settings/general
+In “Le tue app” seleziona l'app Android it.noitre.casa. Se manca, scegli Aggiungi app → Android. Inserisci il nome pacchetto it.noitre.casa e registra l’app. Non creare un altro progetto. Scarica google-services.json. Conservalo in Download. Usa lo stesso file sui due telefoni. Non usare il file del service account, un certificato o un codice segreto. L’SDK Android è già incluso nell’APK.
+
+3. Telefono
+Apri Noi3-1.2.apk e premi Aggiorna. Se il telefono segnala un conflitto o ti chiede di disinstallare la vecchia versione, fermati e conserva i dati.
+Apri l’orsetto con le quattro scorciatoie. Accedi con il tuo profilo. Se compare la prova locale è facoltativa.
+Apri Altro → Impostazioni → Notifiche Android → Collega Android → Apri Noi³.
+Se non vedi “Notifiche Android”, attendi che GitHub Pages pubblichi i file. Chiudi tutte le finestre di Noi³, riapri e controlla la versione 47.9 in fondo alla Home.
+Alla prima configurazione scegli il file google-services.json, premi “Collega questo telefono” e consenti le notifiche Android. Conferma solo collegamenti che hai iniziato personalmente. Il codice automatico scade dopo dieci minuti. Se scade premi Ricomincia.
+Dopo la conferma premi “Torna a Noi³”, “Verifica collegamento” e “Prova dal server”. Il messaggio da cercare è “Ricevuta direttamente da Noi³ su Android.” Il solo avviso di esempio locale non basta.
+Blocca lo schermo e prova anche un messaggio di famiglia. Controlla che l’avviso arrivi una volta sola e apra la chat giusta. Se la prova non arriva, lascia installate entrambe le versioni. Per ripristinare il canale web scegli Scollega Android, riattiva le autorizzazioni della vecchia app e del sito, quindi Attiva notifiche e Prova dal server.
+
+L’APK usa ancora Chrome per visualizzare le schermate. I nuovi avvisi diretti passano da Firebase Cloud Messaging, richiedono Google Play Services e un telefono collegato. Android, la modalità silenziosa e le impostazioni del produttore possono cambiare la resa dei suoni. Un avviso informativo di Chrome può ancora comparire quando apri l’app.
