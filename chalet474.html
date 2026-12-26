@@ -314,9 +314,9 @@ for(let j of [.67,.87])ball(body,gold,0,j,.47-(.87-j)*.19,.042,.042,.026);
 const pocket=loop(dress,gold,.321,.927,.417,.093,.017);
 pocket.rotation.y=.48;ball(dress,white,.321,.927,.417,.081,.082,.022).rotation.y=.48;
 line(dress,gold,[[.04,.855,.472],[.169,.743,.443],[.29,.837,.41]],.011);
-ball(face,honey,0,0,0,.843,.754,.687,72);
+const ears54=[];ball(face,honey,0,0,0,.843,.754,.687,72);
 for(let side of [-1,1]){
- let ear=group(face,side*.657,.51,-.066);
+ let ear=group(head,side*.657,.51,-.066);ears54.push(ear);
  ball(ear,honey,0,0,0,.302,.306,.19);
  ball(ear,'#994728',0,0,.088,.222,.222,.125);
  ball(ear,'#ed9967',0,-.015,.145,.169,.16,.083);
@@ -369,9 +369,11 @@ function outfit(){
  coat.color.set(['#09554f','#862338','#233972'][suit]);piping.color.set(['#22897c','#ba4347','#4369ad'][suit]);bows[0].material.color.set(suit===1?'#174249':'#a12c32')
 }
 let weatherNow=0;
-const skiesUI=buttons('weather',['Ora locale','Sole','Luna','Pioggia','Neve'],i=>{weather=i;store.set('weather',i);sky();$('panel').close()});
+const skiesUI=buttons('weather',['Ora locale','Sole','Luna','Pioggia','Neve','Meteo di casa'],i=>{weather=i;store.set('weather',i);sky();$('panel').close()});
 function sky(){
- weatherNow=weather?weather-1:(isNight()?1:0);mark(skiesUI,weather);pane.material=skyMats[weatherNow];moon.visible=weatherNow<=1;moon.material=weatherNow?white:bulb;
+ weatherNow=weather&&weather<=4?weather-1:(isNight()?1:0);
+ if(weather===5){try{const a=JSON.parse(localStorage.getItem('sky54'));if(a&&a.city===localStorage.getItem('noi3-meteo461')&&Date.now()-a.time<7200000&&[0,1,2,3].includes(a.mode))weatherNow=a.mode;else if($('speech')){$('speech').hidden=false;$('speech').textContent='Apri la Home e scegli la città. Intanto seguo l’ora locale.';wordUntil=t+5}}catch{}}
+ mark(skiesUI,weather);pane.material=skyMats[weatherNow];moon.visible=weatherNow<=1;moon.material=weatherNow?white:bulb;
  skyLight.intensity=[7,2,3,4][weatherNow];ambient.intensity=[1.93,1.35,1.48,1.57][weatherNow];
  for(let d of drops){d.visible=weatherNow>1;d.scale.set(weatherNow===2?.007:.018,weatherNow===2?.091:.018,.012)}
 }
@@ -500,6 +502,9 @@ window.addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||
 });
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last=0,phase=0,idleZoom=1;
+let aimX54=0,aimY54=0,watch54=0;
+function look54(e){if(reduce||quiet.checked)return;const r=cv.getBoundingClientRect();aimX54=clamp(2*(e.clientX-r.left)/r.width-1,-1,1);aimY54=clamp(2*(e.clientY-r.top)/r.height-1,-1,1);watch54=t+2.6}
+cv.addEventListener('pointermove',look54,{passive:true});cv.addEventListener('pointerdown',look54,{passive:true});
 let blinkAt48=2.2,blinkStart48=-10;
 function animate(ms){
  requestAnimationFrame(animate);
@@ -546,6 +551,10 @@ function animate(ms){
  arms[i].rotation.x+=((moving?s*.54*sin(phase):sit||warm||show?-1.06:kitten?-.92:-.18)-arms[i].rotation.x)*follow48;
  legs[i].rotation.x+=((sit?-1.23:moving?-s*.65*sin(phase):0)-legs[i].rotation.x)*follow48;
  legs[i].position.y+=((.585+(moving?.15*Math.max(0,s*cos(phase)):0))-legs[i].position.y)*follow48;
+ const gaze54=!sleep&&!pet&&!giggle&&!moving&&!reduce&&!quiet.checked&&watch54>t?1:0;
+ ears54[i].rotation.z+=((s*(sleep?.35:pet?.24:spoke>t?.1+.068*sin(t*9):.045*sin(t*2.7+i)*factor)+(gaze54?.12*aimX54:0))-ears54[i].rotation.z)*follow48;
+ eyes[i].position.x+=((s*.313+.034*aimX54*gaze54)-eyes[i].position.x)*follow48;
+ eyes[i].position.y+=((.027-.027*aimY54*gaze54)-eyes[i].position.y)*follow48;
  eyes[i].scale.y=1-.905*close48;brows[i].position.y+=((blink?.24:spoke>t?.336:.286)-brows[i].position.y)*follow48
  }
  mouth.scale.y=spoke>t?.21+lip()*1.64:giggle?1.35:pet?.15:.61;
