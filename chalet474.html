@@ -500,16 +500,18 @@ window.addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||
 });
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last=0,phase=0,idleZoom=1;
+let blinkAt48=2.2,blinkStart48=-10;
 function animate(ms){
  requestAnimationFrame(animate);
- if(document.hidden||ms-last<1000/($('panel').open?5:quality===3?25:quality===2?23:quality===1?61:38))return;
+ if(document.hidden||ms-last<1000/($('panel').open?5:quality===2&&mode==='idle'&&t>spoke?15:quality===3?25:quality===2?23:quality===1?61:38))return;
  let dt=Math.min(.09,(ms-last)/1000);last=ms;t+=dt;
  if(t>clock){clock=t+45;hour=new Date().getHours();outfit();sky()}
  if(t>wordUntil&&!$('speech').hidden)$('speech').hidden=true;
  if(walk){
  let {from,x,z,k,start,duration,time}=walk,alpha=clamp((t-start)/duration,0,1);
  bear.position.x=from.x+(x-from.x)*alpha;bear.position.z=from.z+(z-from.z)*alpha;
- phase+=dt*10;
+ const ease48=alpha*alpha*(3-2*alpha);bear.position.x=from.x+(x-from.x)*ease48;bear.position.z=from.z+(z-from.z)*ease48;
+ phase+=dt*(5+7*sin(alpha*Math.PI));
  if(alpha===1)act(k,time)
  }else if(mode!=='idle'&&t>=until){if(['sleep','read','kitten','warm'].includes(mode))goTo(0,1.19);else act('idle')}
  if(mode==='idle'&&!$('panel').open&&!zoom){
@@ -522,7 +524,9 @@ function animate(ms){
  let sleep=mode==='sleep',sit=mode==='read',pet=mode==='pet',giggle=mode==='tickle',warm=mode==='warm',kitten=mode==='kitten',show=mode==='mail',moving=!!walk;
  quilt.visible=asleep.visible=sleep&&bear.rotation.x< -1.19;
  asleep.position.y=1.71+sin(t*2.15)*.055;asleep.rotation.z=-.22+sin(t*2)*.08;
- let factor=reduce||quiet.checked?.28:1,blink=sin(t*1.69)>.993||sleep||pet||giggle;
+ if(t>blinkAt48){blinkStart48=t;blinkAt48=t+2.35+rnd()*3.1}
+ let factor=reduce||quiet.checked?.28:1,blink=sleep||pet||giggle,close48=blink?1:Math.max(0,1-Math.abs(t-blinkStart48-.095)/.095);
+ const follow48=1-Math.exp(-dt*12);
  let yaw=walk?Math.atan2(walk.x-walk.from.x,walk.z-walk.from.z):sit?-.33:sleep?.13:kitten?.91:warm?-1.31:-bear.position.x*.1;
  bear.rotation.y+=Math.atan2(sin(yaw-bear.rotation.y),cos(yaw-bear.rotation.y))*Math.min(1,dt*9);
  let elevation=sleep?.789:sit?.596:moving&&Math.abs(bear.position.x)>1.49?.69:.035;
@@ -533,16 +537,16 @@ function animate(ms){
  paws.forEach(p=>p.visible=!moving&&!sleep&&!sit);shade.position.set(bear.position.x,sleep?.68:sit?.794:.037,bear.position.z);shade.scale.x=2.14*bear.scale.x;
  body.position.y=(moving?.055*Math.abs(sin(phase)):giggle?.048*sin(t*19):.014*sin(t*2.7)*factor);
  belly.scale.y=.676+.013*sin(t*2.7)*factor;
- head.rotation.x=sleep?.68:sit?.13:kitten?.32:pet?-.28:show?-.12:-.14+.036*sin(t*2)*factor;
- head.rotation.y=(sit?.067*sin(t*3):warm?.36:.105*sin(t*.97)*factor);
- head.rotation.z=pet?.24:giggle?.105*sin(t*15):.041*cos(t*1.75)*factor;
+ head.rotation.x+=((sleep?.68:sit?.13:kitten?.32:pet?-.28:show?-.12:-.14+.036*sin(t*2)*factor)-head.rotation.x)*follow48;
+ head.rotation.y+=(((sit?.067*sin(t*3):warm?.36:.105*sin(t*.97)*factor))-head.rotation.y)*follow48;
+ head.rotation.z+=((pet?.24:giggle?.105*sin(t*15):.041*cos(t*1.75)*factor)-head.rotation.z)*follow48;
  for(let i=0;i<2;i++){
  let s=i===0?-1:1;
- arms[i].rotation.z=s*(mode==='wave'&&s>0?2.36+.32*sin(t*10):giggle?1.15+.19*sin(t*14):kitten&&s>0?.48+.15*sin(t*5):show||sit?-.42:.24+.047*sin(t*2)*factor);
- arms[i].rotation.x=moving?s*.54*sin(phase):sit||warm||show?-1.06:kitten?-.92:-.18;
- legs[i].rotation.x=sit?-1.23:moving?-s*.65*sin(phase):0;
- legs[i].position.y=.585+(moving?.15*Math.max(0,s*cos(phase)):0);
- eyes[i].scale.y=blink?.095:1;brows[i].position.y=blink?.24:spoke>t?.336:.286
+ arms[i].rotation.z+=((s*(mode==='wave'&&s>0?2.36+.32*sin(t*10):giggle?1.15+.19*sin(t*14):kitten&&s>0?.48+.15*sin(t*5):show||sit?-.42:.24+.047*sin(t*2)*factor))-arms[i].rotation.z)*follow48;
+ arms[i].rotation.x+=((moving?s*.54*sin(phase):sit||warm||show?-1.06:kitten?-.92:-.18)-arms[i].rotation.x)*follow48;
+ legs[i].rotation.x+=((sit?-1.23:moving?-s*.65*sin(phase):0)-legs[i].rotation.x)*follow48;
+ legs[i].position.y+=((.585+(moving?.15*Math.max(0,s*cos(phase)):0))-legs[i].position.y)*follow48;
+ eyes[i].scale.y=1-.905*close48;brows[i].position.y+=((blink?.24:spoke>t?.336:.286)-brows[i].position.y)*follow48
  }
  mouth.scale.y=spoke>t?.21+lip()*1.64:giggle?1.35:pet?.15:.61;
  letter.visible=show;openBook.visible=sit;
