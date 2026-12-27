@@ -1,20 +1,23 @@
-const C='noi3-v550',F=["./famiglia478.html","./orsi-chat477.webp","./manifest.webmanifest?v=476", "./orsi476-192.png", "./orsi476-512.png", "./orsi476-maskable.png", "./orsi3d.js?v=167", "./stanza48-0.webp","./stanza48-1.webp","./stanza48-2.webp","./stanza48-3.webp","./stanza48-4.webp","./stanza48-5.webp", "./orsi-maggiordomo.html?v=301&room=1", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
+const C='noi3-v561',F=["./famiglia478.html","./orsi-chat477.webp","./manifest.webmanifest?v=476", "./orsi476-192.png", "./orsi476-512.png", "./orsi476-maskable.png", "./orsi3d.js?v=167", "./stanza48-0.webp","./stanza48-1.webp","./stanza48-2.webp","./stanza48-3.webp","./stanza48-4.webp","./stanza48-5.webp", "./orsi-maggiordomo.html?v=301&room=1", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
 const shell=new URL('index.html',self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(C);
- const response=await fetch(shell+'?v=550',{cache:'reload'});
- if(!response.ok||!(await response.clone().text()).includes('content="55.0"'))throw Error('Pagina 55.0 non disponibile');
+ const response=await fetch(shell+'?v=561',{cache:'reload'});
+ if(!response.ok||!(await response.clone().text()).includes('content="56.1"'))throw Error('Pagina 56.1 non disponibile');
+ const room=await fetch(new URL('./chalet474.html?v=561',self.registration.scope),{cache:'reload'});
+ if(!room.ok||!(await room.clone().text()).includes('id="life561"'))throw Error('Stanza 56.1 non disponibile');
+ await c.put('./chalet474.html?v=561',room);
  await c.put(shell,response);
  await Promise.allSettled(F.map(async f=>{try{await c.add(f)}catch{const saved=await caches.match(new URL(f,self.registration.scope).href);if(saved)await c.put(f,saved)}}));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const keys=await caches.keys();
- await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<550).map(k=>caches.delete(k)));
+ await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<561).map(k=>caches.delete(k)));
  await self.clients.claim();
 })()));
 self.addEventListener('message',e=>{
- if(e.data==='noi3-release'&&e.ports[0])e.ports[0].postMessage('55.0')
+ if(e.data==='noi3-release'&&e.ports[0])e.ports[0].postMessage('56.1')
 });
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);
@@ -29,10 +32,10 @@ self.addEventListener('fetch',e=>{
       if(cached)return cached;
     }catch{}
     try{
-     const fresh=await fetch(shell+'?v=550',{cache:'reload'});
-     if(fresh.ok&&/name="application-version" content="55\.0"/.test(await fresh.clone().text()))return fresh;
+     const fresh=await fetch(shell+'?v=561',{cache:'reload'});
+     if(fresh.ok&&/name="application-version" content="56\.1"/.test(await fresh.clone().text()))return fresh;
     }catch{}
-    return new Response('Noi³ 55.0 non disponibile. Controlla la rete e riapri la pagina.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})
+    return new Response('Noi³ 56.1 non disponibile. Controlla la rete e riapri la pagina.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})
    })());return;
  }
  if(/\/(chalet474\.html|stanza48-\d+\.webp)$/.test(u.pathname)){
