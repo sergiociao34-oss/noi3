@@ -1,12 +1,13 @@
-const C='noi3-v563',F=["./famiglia478.html","./orsi-chat477.webp","./manifest.webmanifest?v=476", "./orsi476-192.png", "./orsi476-512.png", "./orsi476-maskable.png", "./stanza48-0.webp","./stanza48-1.webp","./stanza48-2.webp","./stanza48-3.webp","./stanza48-4.webp","./stanza48-5.webp", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
+const C='noi3-v564',F=["./famiglia478.html","./orsi-chat477.webp","./manifest.webmanifest?v=476", "./orsi476-192.png", "./orsi476-512.png", "./orsi476-maskable.png", "./stanza48-0.webp","./stanza48-1.webp","./stanza48-2.webp","./stanza48-3.webp","./stanza48-4.webp","./stanza48-5.webp", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
 const shell=new URL('index.html',self.registration.scope).href;
 const art563={"./casa563-momenti.webp": 66760, "./casa563-profilo.webp": 136324, "./casa563-sole.webp": 56020, "./casa563-luna.webp": 68274, "./casa563-icone.webp": 539498, "./casa563-meteo.webp": 369052, "./casa563-cura.webp": 81986};
 const room563='./chalet474.html?v=563';
 const local563=f=>new URL(f,self.registration.scope).href;
 const media563=new Set([...F.filter(f=>/\.(?:woff|webp|png)(?:\?|$)/.test(f)),...Object.keys(art563),room563].map(local563));
-async function required563(cache,url,key,marker){
- const res=await fetch(url,{cache:'no-cache',priority:'low'});
- if(!res.ok)throw Error('File mancante per la versione 56.3');
+async function required563(cache,url,key,marker,previous){
+ const cached=key===room563&&await previous?.match(url);
+ const res=cached?.ok?cached:await fetch(url,{cache:'no-cache',priority:'low'});
+ if(!res.ok)throw Error('File mancante per la versione 56.4');
  const data=await res.clone().text();
  if(!data.includes(marker)||!data.trimEnd().toLowerCase().endsWith('</html>'))throw Error('Versione incompleta');
  await cache.put(key,res)
@@ -17,17 +18,18 @@ async function pool563(items,fn){
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(C);
- await Promise.all([required563(c,shell+'?v=563',shell,'name="application-version" content="56.3"'),
-    required563(c,local563(room563),room563,'id="life563"')]);
+ const previous=(await caches.keys()).includes('noi3-v563')?await caches.open('noi3-v563'):null;
+ await Promise.all([required563(c,shell+'?v=564',shell,'name="application-version" content="56.4"'),
+    required563(c,local563(room563),room563,'id="life563"',previous)]);
  await pool563(Object.keys(art563),async f=>{
-   const res=await fetch(local563(f),{priority:'low',cache:'no-cache'});
+   const old=await previous?.match(local563(f));
+   const res=old?.ok?old:await fetch(local563(f),{priority:'low',cache:'no-cache'});
    if(!res.ok)throw Error('Grafica mancante');
    const b=new Uint8Array(await res.clone().arrayBuffer());
    if(b.length!==art563[f]||String.fromCharCode(...b.subarray(8,12))!=='WEBP')throw Error('Immagine incompleta');
    await c.put(f,res)
  });
  // Reuse only unchanged static assets from the previous release, never private responses.
- const previous=(await caches.keys()).includes('noi3-v562')?await caches.open('noi3-v562'):null;
  await pool563(F,async f=>{
    const url=local563(f);
    try{
@@ -41,11 +43,11 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const keys=await caches.keys();
- await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<563).map(k=>caches.delete(k)));
+ await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<564).map(k=>caches.delete(k)));
  await self.clients.claim();
 })()));
 self.addEventListener('message',e=>{
- if(e.data==='noi3-release'&&e.ports[0])e.ports[0].postMessage('56.3')
+ if(e.data==='noi3-release'&&e.ports[0])e.ports[0].postMessage('56.4')
 });
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);
@@ -60,10 +62,10 @@ self.addEventListener('fetch',e=>{
       if(cached)return cached;
     }catch{}
     try{
-     const fresh=await fetch(shell+'?v=563',{cache:'reload'});
-     if(fresh.ok&&/name="application-version" content="56\.3"/.test(await fresh.clone().text()))return fresh;
+     const fresh=await fetch(shell+'?v=564',{cache:'reload'});
+     if(fresh.ok&&/name="application-version" content="56\.4"/.test(await fresh.clone().text()))return fresh;
     }catch{}
-    return new Response('Noi³ 56.3 non disponibile. Controlla la rete e riapri la pagina.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})
+    return new Response('Noi³ 56.4 non disponibile. Controlla la rete e riapri la pagina.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})
    })());return;
  }
  if(media563.has(u.href)){
