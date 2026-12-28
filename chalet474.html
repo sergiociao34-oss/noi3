@@ -32,7 +32,7 @@ dialog{background:linear-gradient(#542c1d,#23120e);color:#fff1cf;border-radius:2
 #photo4k:disabled{opacity:.55}
 @media(max-aspect-ratio:5/8){#title{padding-right:0}#tools{gap:4px}#tools button{min-width:36px;min-height:36px;padding:5px}#tools #menu{margin-right:0}#tools #salem{margin-right:auto}#title{font-size:min(4.6vw,22px)}}
 @media(max-width:335px){#tools{inset-inline:5px}#title{font-size:14px}}
-#tones{grid-template-columns:repeat(2,1fr);gap:7px}</style><style id="life570">
+#tones{grid-template-columns:repeat(2,1fr);gap:7px}</style><style id="life580">
 #room234{width:min(100vw,66.66667svh);height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0;background:#21120c}
 #scene{width:100%;height:auto;aspect-ratio:2/3;flex:0 0 auto;border:0}
 #tools{inset:max(7px,env(safe-area-inset-top)) 8px auto;gap:6px}
@@ -746,6 +746,10 @@ function stopAt(){
 }
 const cues={chair:9,bed:8,cat:10,wave:14,pet:12,tickle:13,fire:5};
 function choose(key,point){
+ if(!recalling58&&allowed58.includes(key))fav58='';
+ if(embedded&&!recalling58&&allowed58.includes(key))parent.postMessage({type:'noi3-room234',action:'habit58',item:key},location.origin);
+ playUntil58=0;
+ if(key==='mouse58'){mouseGame58();return}
  if(key==='cat'||key==='feed57'||key==='play57'){activity57=key;rest57=0}
  if(key==='rest57'){rest57=t+23;next=t+24;if(zoom)$('zoom').click();walkTo('idle');say('Salem, ti tengo il posto in poltrona…');return}
  if(key==='feed57'||key==='play57'){if(zoom)$('zoom').click();walkTo('kitten');say(words57());return}
@@ -784,6 +788,57 @@ const smallShade57=contact(686,1250,138,29,-615);
 const pos57={x:756,y:320,z:87,s:188};
 let jump57=null,perch57='',snooze57=0,padding57=0,place57=0,pace57=0,wandering57=7;
 
+let fav58='',recalling58=false,lite58=false,theme58='',playUntil58=0,touch58=0,fun58=0;
+const allowed58=['cat','chair','bed','tea','play57','feed57','wave','rest57','view','fire','mouse58'];
+const garland58=group(sc,542,1317,-1100);
+function decorate58(theme){
+ const palette={birthday:['#60e7cf','#ff9393','★'],hearts:['#fa909c','#ea4561','♥'],christmas:['#ffce68','#d94138','★'],winter:['#fff9ec','#b1e3ff','❄'],spring:['#fff0d9','#ff9fb2','✿'],summer:['#ffda56','#ff9841','☀'],autumn:['#ffc249','#d56423','◆']};
+ if(theme===theme58||!Object.hasOwn(palette,theme))return;
+ theme58=theme;
+ const [a,b,glyph]=palette[theme];
+ const texture=tex(900,320,(c,w,h)=>{
+ c.scale(2,2);c.shadowColor='#250f09';c.shadowBlur=6;c.lineWidth=2;c.strokeStyle='#b38a47';
+ c.beginPath();c.moveTo(6,4);c.quadraticCurveTo(225,82,444,4);c.stroke();
+ for(let i=1;i<=7;i++){
+  const u=i/8,x=6+438*u,y=4+156*u*(1-u),l=i===4?54:i%2?34:18;
+  c.beginPath();c.moveTo(x,y);c.lineTo(x,y+l);c.stroke();
+  c.save();c.translate(x,y+l);c.fillStyle=i%2?a:b;
+  c.fillRect(-4,-5,8,7);
+  const rad=i===4?22:14;
+  c.translate(0,rad);
+  if(theme==='birthday'||theme==='christmas'){
+   const k=c.createRadialGradient(-5,-6,1,1,1,rad*1.1);k.addColorStop(0,'#fffae7');k.addColorStop(.38,c.fillStyle);k.addColorStop(1,i%2?'#975120':'#822039');c.fillStyle=k;
+   c.beginPath();c.arc(0,0,rad,0,2*pi);c.fill();c.fillStyle='#fff1bc';c.strokeStyle='#8c5528'
+  }
+  c.textAlign='center';c.textBaseline='middle';c.font='bold '+Math.round(rad*(theme==='christmas'||theme==='birthday'?1.1:2.4))+'px serif';
+  c.fillText(theme==='birthday'?'♥':glyph,0,2);c.restore()
+ }
+ });
+ texture.colorSpace=T.SRGBColorSpace;
+ if(garland58.children.length){const m=garland58.children[0].material;m.map.dispose();m.map=texture;m.needsUpdate=true}
+ else mesh(garland58,new T.PlaneGeometry(450,160),new T.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false}),0,-80,0);
+ cv.dataset.festa=theme
+}
+const day58=new Date(),date58=(day58.getMonth()+1)*100+day58.getDate();
+decorate58(date58>=1208||date58<=106?'christmas':date58===214?'hearts':['winter','spring','summer','autumn'][Math.floor(((day58.getMonth()+1)%12)/3)]);
+window.addEventListener('message',e=>{
+ if(!embedded||e.origin!==location.origin||e.source!==parent||e.data?.type!=='home58')return;
+ fav58=allowed58.includes(e.data.habit)?e.data.habit:'';lite58=!!e.data.reduced;decorate58(e.data.fest)
+});
+const mouse58=group(sc,314,178,263),mouseShade58=contact(314,1375,87,22,-611);
+mouse58.visible=mouseShade58.visible=false;
+ball(mouse58,'#b2a1a0',0,0,0,29,18,18,16);
+ball(mouse58,'#e5c4ba',-20,1,0,16,13,12,12);
+ball(mouse58,ink,-29,5,9,3.8);ball(mouse58,'#d05658',-36,-1,3,4);
+for(let z of [-8,8]){ball(mouse58,'#aa8782',-13,13,z,9,10,6,12);ball(mouse58,'#ffa0a1',-16,15,z+4,6,7,3,12)}
+line(mouse58,'#b56c65',[[19,0,-1],[38,-6,0],[61,3,0],[73,-5,0]],2.6);
+buttons('actions',['Topolino di Salem'],()=>{$('panel').close();choose('mouse58')});
+function mouseGame58(){
+ if(zoom)$('zoom').click();
+ rest57=0;walkTo('idle');playUntil58=t+11;next=t+13;
+ say('Salem, piano… quel topolino l’ho cucito io!')
+}
+
 const ray=new T.Raycaster();
 cv.onclick=e=>{
  const b=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);
@@ -801,6 +856,11 @@ cv.onclick=e=>{
 };
 function routine(){
  if(mail){mail=false;walkTo('mail');say(cueText[15]);return}
+ if(fav58&&!lite58){
+  const k=fav58;fav58='';recalling58=true;
+  try{choose(k);say(({chair:'Alla nostra ora mi viene voglia di leggere.',tea:'Una tisana, come piace a noi?',bed:'È già la nostra ora delle coccole?',fire:'Ci scaldiamo insieme come al solito?',view:'Guardiamo di nuovo il cielo?',wave:'Lo sapevo che tornavi a salutarmi!'})[k]||'Salem, è il nostro momento preferito!')}finally{recalling58=false}
+  return
+ }
  if(!sequence.length){
   const wet=weatherNow>=2;
   const list=isNight()?['read','sleep','kitten','stretch','tea','warm','view']:
@@ -813,7 +873,10 @@ function routine(){
  let key=sequence.shift();
  if(key===lastChoice)key=sequence.shift()||'stretch';
  if(key==='warm'&&!burning)key='view';
- if(key==='kitten')activity57=['feed57','play57','cat'][round57++%3];
+ if(key==='kitten'){
+  if(round57%4===2&&!lite58){round57++;mouseGame58();return}
+  activity57=['feed57','play57','cat','cat'][round57++%4]
+ }
  lastChoice=key;walkTo(key);if(key==='kitten')say(words57())
 }
 const wrap=a=>Math.atan2(sin(a),cos(a)),smooth=(a,b,u)=>ease((u-a)/(b-a)),gain=(dt,n)=>1-Math.exp(-dt*n);
@@ -881,7 +944,7 @@ function updatePath(dt){
    if(mode==='read'&&auto.checked&&!quiet.checked&&!reduce&&hour>=16&&hour<22&&Math.random()<.54){walkTo('tea')}
    else if(['read','tea','sleep','warm','view','kitten'].includes(mode))walkTo(mode==='sleep'?'stretch':'idle');
    else{act('idle');next=t+3.3+Math.random()*3}
- }else if(mode==='idle'&&!$('panel').open&&auto.checked&&!quiet.checked&&!reduce&&!zoom&&t>next)routine();
+ }else if(mode==='idle'&&!$('panel').open&&auto.checked&&!quiet.checked&&!reduce&&!zoom&&t>next&&t>playUntil58&&t>rest57)routine();
  if(angle===null){
   const diff=wrap(heading(mode)-yaw);
   lookAhead=diff*.34;turnStep=sin(2.5*diff)*Math.min(Math.abs(diff),1);
@@ -991,6 +1054,16 @@ function pose(dt){
  const chair57=!lap57&&!visit57&&!seat&&mode!=='walk'&&(rest57>t||life57&&mode==='sleep');
  const lift57=lap57?'lap':chair57?'chair':'';
  let tx57=pos57.x,ty57=pos57.y;
+ const play58=t<playUntil58&&!visit57&&!lift57,elapsed58=t+11-playUntil58;
+ const phase58=elapsed58%2.1,bat58=play58&&elapsed58>2.1?smooth(.09,.34,phase58)*(1-smooth(.34,.66,phase58)):0;
+ mouse58.visible=mouseShade58.visible=play58;
+ if(play58){
+  const u=smooth(.28,.92,phase58),n=Math.floor(elapsed58/2.1),loc=[330,215,470,262,501,345,300];
+  const mx=mix(loc[n],loc[n+1],u),hop=sin(pi*u);
+  mouse58.position.set(mx,185+hop*24,263);mouse58.rotation.z=hop*.44;mouse58.scale.setScalar(smooth(0,.35,elapsed58)*smooth(0,.42,playUntil58-t));
+  mouseShade58.position.x=mx;mouseShade58.material.opacity=.6*mouse58.scale.x;
+  tx57=mx+86;ty57=193
+ }else
  if(lift57){tx57=682;ty57=428}
  else if(visit57){tx57=play57&&mode==='kitten'?735+68*sin(phase57-.88):751;ty57=play57?256:320}
  else if(life57&&mode==='walk'){
@@ -1021,6 +1094,9 @@ function pose(dt){
  }
  snooze57=mix(snooze57,perch57&&!jump57?1:0,gain(dt,4));
  pace57=mix(pace57,speed57,gain(dt,13));
+ touch58=mix(touch58,play58?1:0,gain(dt,6));
+ fun58=mix(fun58,reduce||quiet.checked||lite58?0:Math.max(touch58,joy,wave,catting),gain(dt,5));
+ garland58.rotation.z=reduce||quiet.checked||lite58?0:.007*sin(t*1.7);
  const eating57=food57?catting*pour57*(.8+.2*sin(age*6)):0,kittyNod=stroke*catting;
  cat.position.set(pos57.x,pos57.y+Math.abs(sin(padding57))*7*pace57,pos57.z);
  cat.rotation.y=mix(cat.rotation.y,orient57-.36*eating57-.21*snooze57,gain(dt,8));
@@ -1033,10 +1109,11 @@ function pose(dt){
  kit.position.set(-.07*snooze57,.535-.16*snooze57-.19*eating57,.045+.079*pace57+.086*eating57);
  kit.rotation.x=-.14+(food57?.81*eating57:play57?.39*catting:-.329*catting)+.063*sin(t*1.87)*slow;kit.rotation.z=slow*.085*cos(t*1.45)+.133*kittyNod+.46*snooze57;
  kit.rotation.y=(1-pace57)*(clamp((x-pos57.x)/480,-.45,.29)+.23);
+ kit.rotation.x+=touch58*.49;kit.rotation.y-=.53*touch58;kit.rotation.z-=bat58*.14;
  for(let e of catEyes)e.scale.y=1-.96*Math.max(snooze57,food57||play57?0:catting,1-smooth(0,.131,Math.abs((t%4.42)-2.11)));
  for(let j=0;j<4;j++){
   const leg=feet57[j],a=padding57+(j===0||j===3?0:pi);
-  leg.position.y=.077+pace57*.09*Math.max(0,sin(a));leg.position.z=(j%2?-.181:.124)+.126*pace57*cos(a)+.045*arc57
+  leg.position.y=.077+(j===0?bat58*.18:0)+pace57*.09*Math.max(0,sin(a));leg.position.z=(j%2?-.181:.124)+.126*pace57*cos(a)+.045*arc57
  }
  const object57=catting>.02&&(food57||play57);
  dish57.visible=object57&&food57;yarn57.visible=object57&&play57;smallShade57.visible=object57;
@@ -1045,7 +1122,7 @@ function pose(dt){
   yarn57.position.set(692+76*sin(phase57),254+Math.abs(cos(phase57))*49,251);yarn57.rotation.z=-2.24*sin(phase57);yarn57.scale.setScalar(catting);
   smallShade57.position.set(food57?687:yarn57.position.x,food57?284:222,-615);smallShade57.material.opacity=.6*catting
  }
- cv.dataset.salem=jump57?'salto':perch57|| (object57?activity57:pace57>.12?'passi':'riposo');
+ cv.dataset.salem=play58?'mouse58':jump57?'salto':perch57|| (object57?activity57:pace57>.12?'passi':'riposo');
 
  for(let i=0;i<2;i++){
   const side=i*2-1,{arm,elbow,paw,goal}=arms[i],{hip,knee,ankle}=legs[i];
@@ -1089,10 +1166,11 @@ function pose(dt){
   paw.rotation.set(-.52+.46*wave+.26*pet+.73*catting*i+.122*sin(t*2.7),side*(-.82+.81*wave*i-.57*(read+tea+pet)),-side*(.21+wave*i*(.62+beat*.31)));
   ears[i].rotation.z=side*(.168*nap+.161*pet+slow*.045*sin(t*2.32+i)+.046*stride)+1.2*(earLag-head.rotation.z);
   ears[i].rotation.x=-.083*wave+.132*joy*beat+.118*catting;
-  eyes[i].scale.y=Math.max(.035,1-close);eyes[i].visible=close<.85;lids[i].visible=close>=.85;
+  ears[i].rotation.x+=fun58*.13*sin(t*4.2+i*.9);
+  eyes[i].scale.y=Math.max(.035,(1-close)*(1+fun58*.09*cos(t*3.1)));eyes[i].visible=close<.85;lids[i].visible=close>=.85;
   irises[i].position.set(eyeX*.019,eyeY*.017,0);
-  brows[i].position.y=.258-.041*close+.014*sin(t*2+.31*i)+.044*wave*i-.031*read;
-  brows[i].rotation.z=-side*(.17+.28*pet-.14*read)+.086*joy;
+  brows[i].position.y=.258+fun58*(.019+.013*sin(3*t+i))-.041*close+.014*sin(t*2+.31*i)+.044*wave*i-.031*read;
+  brows[i].rotation.z=-side*(.17+.115*fun58*sin(2*t)+.28*pet-.14*read)+.086*joy;
  }
  shade.position.set(x,1536-y+6+seat*62+nap*54,-750);
  shade.scale.set(s*2.31,s*.456,1);shade.material.opacity=.82-.35*nap;
@@ -1103,11 +1181,12 @@ function animate(ms){
  requestAnimationFrame(animate);
  if(!atlasReady||!pileReady||!loaded||document.hidden)return;
  const elapsed=ms-last;
+ if(quality===0&&mode==='idle'&&!jump57&&t>playUntil58&&!perch57&&(quiet.checked||lite58||reduce||navigator.connection?.saveData)&&elapsed+1<1000/20)return;
  if(elapsed+1<1000/($('panel').open?6:quality===3||quality===2||(quality===0&&(quiet.checked||reduce||mode==='idle'&&!jump57))?30:60))return;
  if(quality===0&&last>0&&!$('panel').open&&elapsed<900){
   budget+=elapsed;frames++;
   if(frames>=36||budget>1250){
-   let mean=budget/frames;
+   let mean=budget/frames;if(mode==='idle'&&(quiet.checked||lite58||reduce||navigator.connection?.saveData))mean=30;
    let desired=mean>39?Math.max(.68,dynamicScale-.125):mean<20?Math.min(1,dynamicScale+.05):dynamicScale;
    if(desired!==dynamicScale){dynamicScale=desired;size()}
    frames=budget=0
