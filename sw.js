@@ -1,4 +1,4 @@
-const C='noi3-v580',F=["./famiglia478.html","./orsi-chat477.webp","./manifest.webmanifest?v=476", "./orsi476-192.png", "./orsi476-512.png", "./orsi476-maskable.png", "./stanza48-0.webp","./stanza48-1.webp","./stanza48-2.webp","./stanza48-3.webp","./stanza48-4.webp","./stanza48-5.webp", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
+const C='noi3-v590',F=["./famiglia478.html","./orsi-chat477.webp","./manifest.webmanifest?v=476", "./orsi476-192.png", "./orsi476-512.png", "./orsi476-maskable.png", "./stanza48-0.webp","./stanza48-1.webp","./stanza48-2.webp","./stanza48-3.webp","./stanza48-4.webp","./stanza48-5.webp", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
 const shell=new URL('index.html',self.registration.scope).href;
 const art563={"./casa563-momenti.webp": 66760, "./casa563-profilo.webp": 136324, "./casa563-sole.webp": 56020, "./casa563-luna.webp": 68274, "./casa563-icone.webp": 539498, "./casa563-meteo.webp": 369052, "./casa563-cura.webp": 81986};
 const room563='./chalet474.html?v=580';
@@ -7,7 +7,7 @@ const media563=new Set([...F.filter(f=>/\.(?:woff|webp|png)(?:\?|$)/.test(f)),..
 async function required563(cache,url,key,marker,previous){
  const cached=key===room563&&await previous?.match(url);
  const res=cached?.ok?cached:await fetch(url,{cache:'no-cache',priority:'low'});
- if(!res.ok)throw Error('File mancante per la versione 58.0');
+ if(!res.ok)throw Error('File mancante per la versione 59.0');
  const data=await res.clone().text();
  if(!data.includes(marker)||(key==='./firebase570.js'?data.length!==81418:!data.trimEnd().toLowerCase().endsWith('</html>')))throw Error('Versione incompleta');
  await cache.put(key,res)
@@ -18,8 +18,8 @@ async function pool563(items,fn){
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(C);
- const previous=(await caches.keys()).includes('noi3-v570')?await caches.open('noi3-v570'):null;
- await Promise.all([required563(c,local563('./firebase570.js'),'./firebase570.js','Firebase JavaScript SDK'),required563(c,shell+'?v=580',shell,'name="application-version" content="58.0"'),
+ const previous=(await caches.keys()).includes('noi3-v580')?await caches.open('noi3-v580'):null;
+ await Promise.all([required563(c,local563('./firebase570.js'),'./firebase570.js','Firebase JavaScript SDK'),required563(c,shell+'?v=590',shell,'name="application-version" content="59.0"'),
     required563(c,local563(room563),room563,'id="life580"',previous)]);
  await pool563(Object.keys(art563),async f=>{
    const old=await previous?.match(local563(f));
@@ -43,11 +43,11 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const keys=await caches.keys();
- await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<580).map(k=>caches.delete(k)));
+ await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<590).map(k=>caches.delete(k)));
  await self.clients.claim();
 })()));
 self.addEventListener('message',e=>{
- if(e.data==='noi3-release'&&e.ports[0])e.ports[0].postMessage('58.0')
+ if(e.data==='noi3-release'&&e.ports[0])e.ports[0].postMessage('59.0')
 });
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);
@@ -62,10 +62,10 @@ self.addEventListener('fetch',e=>{
       if(cached)return cached;
     }catch{}
     try{
-     const fresh=await fetch(shell+'?v=580',{cache:'reload'});
-     if(fresh.ok&&/name="application-version" content="58\.0"/.test(await fresh.clone().text()))return fresh;
+     const fresh=await fetch(shell+'?v=590',{cache:'reload'});
+     if(fresh.ok&&/name="application-version" content="59\.0"/.test(await fresh.clone().text()))return fresh;
     }catch{}
-    return new Response('Noi³ 58.0 non disponibile. Controlla la rete e riapri la pagina.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})
+    return new Response('Noi³ 59.0 non disponibile. Controlla la rete e riapri la pagina.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})
    })());return;
  }
  if(media563.has(u.href)){
@@ -121,7 +121,7 @@ self.addEventListener('push',event=>{
  const tag=String(data.tag||note.tag||data.message_id||p.fcmMessageId||'').slice(0,100);
  event.waitUntil((async()=>{
   await self.registration.showNotification(title,{body,icon:new URL('orsi476-192.png',self.registration.scope).href,
-    ...(tag?{tag:'noi3-'+tag}:{}),data:{kind,section}});
+    actions:kind==='family'||kind==='couple'?[{action:'chat',title:'Apri e rispondi'}]:kind==='shopping'?[{action:'list',title:'Apri lista'}]:[],...(tag?{tag:'noi3-'+tag}:{}),data:{kind,section}});
   for(const w of await self.clients.matchAll({type:'window',includeUncontrolled:true})){
    if(w.url.startsWith(self.registration.scope))w.postMessage({type:'noi3-push',kind,section})
   }
@@ -219,8 +219,8 @@ async function migrate55(uid){
 async function finish55(op,saved){
  const key=cacheKey542(op.uid,op.sec);
  for(let i=0;i<5;i++){
-  const raw=await getRaw55('snapshots',key),snap=await unpack55(raw),rows=(snap?.rows||[]).filter(r=>r.id!==saved.id);
-  rows.push(saved);
+  const raw=await getRaw55('snapshots',key),snap=await unpack55(raw),rows=(snap?.rows||[]).filter(r=>op.remove59?!op.remove59.some(x=>x.id===r.id):r.id!==saved.id);
+  if(op.remove59)rows.push(...saved);else rows.push(saved);
   const x=await pack55({key,rows,at:snap?.at||0});
   const ok=await tx542(['outbox','snapshots'],'readwrite',(t,done)=>{
    const s=t.objectStore('snapshots'),r=s.get(key);r.onsuccess=()=>{
@@ -289,21 +289,34 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   const allowed465=()=>new Set(routes476);
   const a=check(await db.from('noi3_access478').select('state').eq('user_id',uid).maybeSingle());
   if(a?.state!=='full')return;
-  async function edit55(op){
+  async function notice59(op,action){
+ if(user?.id!==op.uid)return;
+ const id=op.row.id,owner=op.uid;
+ const result=await db.from('noi3_entries').insert({id,owner,section:'Novità',payload:{dest:'Spesa',op:action}});
+ if(!result.error&&user?.id===owner)await remote475({table:'noi3_entries',id});
+}
+async function remove59(op){
+ if(op.sec!=='Spesa'||op.table!=='shopping'||!op.remove59.length||op.uid!==user?.id)throw Error('Profilo cambiato');
+ if(op.until59>Date.now())await new Promise(r=>setTimeout(r,Math.min(6700,op.until59-Date.now()+15)));
+ if(!await getRaw55('outbox',op.key))return;
+ if(user?.id!==op.uid||op.until59>Date.now())throw Error('Riprova');
+ const kept=check(await db.rpc('noi59_remove',{items:op.remove59}));
+ if(!Array.isArray(kept))throw Error('Verifica carrello');
+ await finish55(op,kept);
+ if(op.bulk&&kept.length<op.remove59.length)await notice59(op,'checkout').catch(()=>{});
+ 
+}
+async function edit55(op){
  const {row,patch,before,uid}=op,keys=Object.keys(patch);
  if(op.table!=='shopping'||!keys.length||keys.some(k=>!['name','quantity','priority','checked'].includes(k)))throw Error('Modifica non ammessa');
  const get=async()=>check(await db.from('shopping').select('*').eq('id',row.id).limit(1))[0];
- let saved=await get();
- if(!saved)throw Error('Prodotto rimosso');
- if(!compare542(saved,patch)){
-  if(!compare542(saved,before)||user?.id!==uid)throw Error('Spesa modificata altrove');
-  let q=db.from('shopping').update(patch).eq('id',row.id);
-  for(const k of keys)q=before[k]==null?q.is(k,null):q.eq(k,before[k]);
-  check(await q);
-  saved=await get();
-  if(!saved||!compare542(saved,patch))throw Error('Conflitto nella spesa');
-  if(user?.id===uid)remote475({table:'shopping',id:row.id}).catch(()=>{})
- }
+ if(user?.id!==uid)throw Error('Profilo cambiato');
+ let q=db.from('shopping').update(patch).eq('id',row.id);
+ for(const k of keys)q=before[k]==null?q.is(k,null):q.eq(k,before[k]);
+ const changed=check(await q.select('*'));
+ const saved=changed?.[0]||await get();
+ if(!saved||!compare542(saved,patch))throw Error('Conflitto nella spesa');
+ if(changed?.length&&patch.checked===undefined&&user?.id===uid)await notice59({...op,row:{id:op.key.split(':').pop()}},'edit').catch(()=>{});
  await finish55(op,saved)
 }
 async function sendChat55(op){
@@ -325,7 +338,7 @@ async function sendChat55(op){
 function compare542(a,b){if(b===null||typeof b!=='object')return a===b;if(!a||typeof a!=='object')return false;if(Array.isArray(b))return Array.isArray(a)&&a.length===b.length&&b.every((v,i)=>compare542(a[i],v));return Object.keys(b).every(k=>compare542(a[k],b[k]))}
 async function confirm542(op){
  const {uid,table,row,file,path}=op;const guard=()=>{if(user?.id!==uid||!navigator.onLine)throw Error('Connessione o profilo cambiati')};
- guard();if(op.patch)return edit55(op);if(!allowed542(table,row,uid))throw Error('Operazione non autorizzata');
+ guard();if(op.remove59)return remove59(op);if(op.patch)return edit55(op);if(!allowed542(table,row,uid))throw Error('Operazione non autorizzata');
  const find=async()=>{guard();return check(await db.from(table).select('*').eq('id',row.id).limit(1))[0]};
  let saved=await find();
  if(saved&&!compare542(saved,row))throw Error('Conflitto: il dato online differisce');
@@ -351,7 +364,8 @@ async function confirm542(op){
   for(const op of await all55(uid)){
    const key=op.chat?op.table:op.row.id;
    if(op.failed||blocked.has(key)){blocked.add(key);continue}
-   try{if(op.chat)await sendChat55(op);else await confirm542(op)}
+   try{if(op.remove59&&op.remove59.some(x=>blocked.has(x.id))){retry=true;continue}
+    if(op.chat)await sendChat55(op);else await confirm542(op)}
    catch{blocked.add(key);retry=true}
   }
   for(const c of await self.clients.matchAll({type:'window'}))c.postMessage({type:'sync55',uid});
