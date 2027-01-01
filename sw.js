@@ -1,13 +1,13 @@
-const C='noi3-v590',F=["./famiglia478.html","./orsi-chat477.webp","./manifest.webmanifest?v=476", "./orsi476-192.png", "./orsi476-512.png", "./orsi476-maskable.png", "./stanza48-0.webp","./stanza48-1.webp","./stanza48-2.webp","./stanza48-3.webp","./stanza48-4.webp","./stanza48-5.webp", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
+const C='noi3-v600',F=["./famiglia478.html","./orsi-chat477.webp","./manifest.webmanifest?v=476", "./orsi476-192.png", "./orsi476-512.png", "./orsi476-maskable.png", "./stanza48-0.webp","./stanza48-1.webp","./stanza48-2.webp","./stanza48-3.webp","./stanza48-4.webp","./stanza48-5.webp", "./orsi-maggiordomo.html?v=200&care=1", "./orsi-peluche.webp?v=167", "./orsetto.webp", "./orsetta.webp", "./coccola.webp", "./BarlowCondensed_400Regular_Italic.woff", "./BarlowCondensed_700Bold_Italic.woff", "./Caveat_700Bold.woff", "./casa-notte461.webp", "./casa461.webp", "./gesti461.webp", "./icone-notte461.webp", "./insieme461.webp", "./legno461.webp", "./orsi461.webp", "./profili461.webp", "./ritratto-notte461.webp", "./ritratto461.webp"];
 const shell=new URL('index.html',self.registration.scope).href;
 const art563={"./casa563-momenti.webp": 66760, "./casa563-profilo.webp": 136324, "./casa563-sole.webp": 56020, "./casa563-luna.webp": 68274, "./casa563-icone.webp": 539498, "./casa563-meteo.webp": 369052, "./casa563-cura.webp": 81986};
-const room563='./chalet474.html?v=580';
+const room563='./chalet474.html?v=600';
 const local563=f=>new URL(f,self.registration.scope).href;
 const media563=new Set([...F.filter(f=>/\.(?:woff|webp|png)(?:\?|$)/.test(f)),...Object.keys(art563),'./firebase570.js',room563].map(local563));
 async function required563(cache,url,key,marker,previous){
  const cached=key===room563&&await previous?.match(url);
  const res=cached?.ok?cached:await fetch(url,{cache:'no-cache',priority:'low'});
- if(!res.ok)throw Error('File mancante per la versione 59.0');
+ if(!res.ok)throw Error('File mancante per la versione 60.0');
  const data=await res.clone().text();
  if(!data.includes(marker)||(key==='./firebase570.js'?data.length!==81418:!data.trimEnd().toLowerCase().endsWith('</html>')))throw Error('Versione incompleta');
  await cache.put(key,res)
@@ -18,9 +18,9 @@ async function pool563(items,fn){
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(C);
- const previous=(await caches.keys()).includes('noi3-v580')?await caches.open('noi3-v580'):null;
- await Promise.all([required563(c,local563('./firebase570.js'),'./firebase570.js','Firebase JavaScript SDK'),required563(c,shell+'?v=590',shell,'name="application-version" content="59.0"'),
-    required563(c,local563(room563),room563,'id="life580"',previous)]);
+ const previous=(await caches.keys()).includes('noi3-v590')?await caches.open('noi3-v590'):null;
+ await Promise.all([required563(c,local563('./firebase570.js'),'./firebase570.js','Firebase JavaScript SDK'),required563(c,shell+'?v=600',shell,'name="application-version" content="60.0"'),
+    required563(c,local563(room563),room563,'id="life600"',previous)]);
  await pool563(Object.keys(art563),async f=>{
    const old=await previous?.match(local563(f));
    const res=old?.ok?old:await fetch(local563(f),{priority:'low',cache:'no-cache'});
@@ -43,11 +43,11 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const keys=await caches.keys();
- await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<590).map(k=>caches.delete(k)));
+ await Promise.all(keys.filter(k=>/^noi3-v\d+$/.test(k)&&Number(k.slice(6))<600).map(k=>caches.delete(k)));
  await self.clients.claim();
 })()));
 self.addEventListener('message',e=>{
- if(e.data==='noi3-release'&&e.ports[0])e.ports[0].postMessage('59.0')
+ if(e.data==='noi3-release'&&e.ports[0])e.ports[0].postMessage('60.0')
 });
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);
@@ -62,10 +62,10 @@ self.addEventListener('fetch',e=>{
       if(cached)return cached;
     }catch{}
     try{
-     const fresh=await fetch(shell+'?v=590',{cache:'reload'});
-     if(fresh.ok&&/name="application-version" content="59\.0"/.test(await fresh.clone().text()))return fresh;
+     const fresh=await fetch(shell+'?v=600',{cache:'reload'});
+     if(fresh.ok&&/name="application-version" content="60\.0"/.test(await fresh.clone().text()))return fresh;
     }catch{}
-    return new Response('Noi³ 59.0 non disponibile. Controlla la rete e riapri la pagina.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})
+    return new Response('Noi³ 60.0 non disponibile. Controlla la rete e riapri la pagina.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})
    })());return;
  }
  if(media563.has(u.href)){
@@ -116,12 +116,14 @@ self.addEventListener('push',event=>{
  const kind=['access','test','couple','family','memory','shopping','calendar','shared'].includes(data.kind)?data.kind:'family';
  const section=route476(kind,data.section);
  const fallback={test:'Notifica di prova ricevuta su questo telefono ♥',family:'Hai un nuovo messaggio in famiglia.',couple:'Hai un nuovo messaggio privato.',shopping:'La lista della spesa è stata aggiornata.',calendar:'Il calendario di famiglia è stato aggiornato.',memory:'C’è una novità nei ricordi.',shared:'Una nuova attività nella vostra casa.'};
+ const wording60={hug:'Apri l’abbraccio',askhug:'Apri la chat',kiss:'Apri il bacio',thought:'Rispondi al pensiero',voice:'Ascolta',photo:'Guarda la foto',video:'Guarda il video',night:'Apri la buonanotte',morning:'Apri il buongiorno'};
+ const action60=Object.hasOwn(wording60,data.event)?wording60[data.event]:'Apri e rispondi';
  const title=typeof data.title==='string'&&data.title?data.title.slice(0,70):'Noi³ ♥';
  const body=typeof data.text==='string'&&data.text&&section?data.text.slice(0,165):fallback[kind];
  const tag=String(data.tag||note.tag||data.message_id||p.fcmMessageId||'').slice(0,100);
  event.waitUntil((async()=>{
   await self.registration.showNotification(title,{body,icon:new URL('orsi476-192.png',self.registration.scope).href,
-    actions:kind==='family'||kind==='couple'?[{action:'chat',title:'Apri e rispondi'}]:kind==='shopping'?[{action:'list',title:'Apri lista'}]:[],...(tag?{tag:'noi3-'+tag}:{}),data:{kind,section}});
+    actions:kind==='family'||kind==='couple'?[{action:'chat',title:action60}]:kind==='shopping'?[{action:'list',title:'Apri lista'}]:section?[{action:'open',title:kind==='calendar'?'Apri agenda':kind==='memory'?'Apri album':'Apri in Noi³'}]:[],...(tag?{tag:'noi3-'+tag}:{}),data:{kind,section}});
   for(const w of await self.clients.matchAll({type:'window',includeUncontrolled:true})){
    if(w.url.startsWith(self.registration.scope))w.postMessage({type:'noi3-push',kind,section})
   }
